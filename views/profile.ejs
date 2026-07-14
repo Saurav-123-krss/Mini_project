@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Document</title>
+</head>
+
+<body>
+    <div class="flex flex-col h-screen bg-gray-800">
+        <a class="bg-red-500 w-18 h-6 px-3 py-0.4 text-white text-sm ml-5 mt-2 font-bold rounded hover:bg-red-600"
+            href="/logout">Logout</a>
+        <h1 class="text-white text-2xl m-5 mt-3 font-bold">
+            <span class="">Hello,</span> <%= user.name %>
+        </h1>
+
+        <h5 class="text-white text-2xl ml-5">You can create a post.</h5>
+        <form action="/post" method="post">
+            <textarea
+                class="px-2 py-1 ml-5 mt-3 w-75 h-30 border-1 border-zinc-600 block rounded text-lg text-white outline-none resize-none"
+                name="content" placeholder="What's on your mind?"></textarea>
+            <input type="submit" value="Create New post"
+                class="px-2 py-1 block tracking-tighter mt-2 ml-5 rounded text-sm text-white outline-none bg-blue-500 hover:bg-blue-600" />
+        </form>
+
+        <div class="postcontainer flex">
+            <% user.posts.reverse().forEach((post) => { %>
+            <div class="post w-75 h-30 bg-gray-700 rounded mt-5 ml-5 p-2">
+                <span class="text-blue-500"><%= user.name %></span>
+                <p class="text-white mt-1 tracking-tighter text-sm">
+                    <%= post.content %>
+                </p>
+
+                <small class="text-zinc-400 tracking-tighter text-sm"><%= post.likes.length %> likes</small>
+                <div class="btns flex mt-3 gap-60 tracking-tighter text-sm">
+                    <a class="text-blue-500 py-1 rounded" href="/like/<%= post._id %>">Like</a>
+                    <a class="text-zinc-400 py-1 rounded" href="/edit/<%= post._id %>">edit</a>
+                </div>
+            </div>
+
+            <% }) %>
+        </div>
+    </div>
+</body>
+
+</html>
