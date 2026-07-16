@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Document</title>
+</head>
+<body>
+    <div class="flex flex-col h-screen bg-gray-800">
+        <a class="bg-red-500 w-18 h-6 px-3 py-0.4 text-white text-sm ml-5 mt-2 font-bold rounded hover:bg-red-600"
+            href="/logout">Logout</a>
+
+        <h5 class="text-white text-2xl ml-5">Update Your Post</h5>
+        <form autocomplete="off" action="/upload" method="post" enctype="multipart/form-data">
+            <input type="file" name="image"
+                class="ml-5 mt-3 w-60 h-10 border-1 border-zinc-600 rounded text-lg text-white outline-none resize-none" />
+            <input type="submit" value="Upload Image"
+                class="px-2 py-1 tracking-tighter block mt-2 ml-5 rounded text-sm text-black outline-none bg-blue-500 hover:bg-blue-600" />
+        </form>
+    </div>
+</body>
+</html>
