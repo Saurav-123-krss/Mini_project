@@ -7,46 +7,35 @@ const Post = require("./models/post");
 const jwt = require("jsonwebtoken");
 const path = require("path");
 const crypto = require("crypto");
-const multer = require("multer");
+const upload = require("./config/multerconfig");
 
 // Middleware to parse JSON requests
 app.set("view engine", "ejs");
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.use(express.static(path.join(__dirname, "public")));
 app.use(cookieParser());
-
-const storage = multer.diskStorage({
-  destination: function (req, file, cb) {
-    cb(null, "./public/images/uploads");
-  },
-  filename: function (req, file, cb) {
-    crypto.randomBytes(16, function (err, bytes) {
-      const fn = bytes.toString("hex") + path.extname(file.originalname);
-      cb(null, fn);
-    });
-  },
-});
-
-const upload = multer({ storage: storage });
 
 app.get("/", (req, res) => {
   res.render("index");
+});
+
+app.get("/profile/upload", isLoggedIn, (req, res) => {
+  res.render("profileupload");
+});
+
+//upload.single("image") => This is multer middleware
+app.post("/upload", isLoggedIn, upload.single("image"), async (req, res) => {   // Find loggedin user from mongodb database.
+  let user = await User.findOne({ email: req.user.email });
+  user.profilepic = req.file.filename;
+  await user.save();
+  res.redirect("/profile");
 });
 
 app.get("/login", (req, res) => {
   res.render("login");
 });
 
-app.get("/test", (req, res) => {
-  res.render("test");
-  // res.redirect("/profile");
-});
-
-app.post("/upload", upload.single("image"), (req, res) => {
-  res.send("File uploaded successfully");
-});
-
-// Route to render the registration page
 app.get("/profile", isLoggedIn, async (req, res) => {
   let user = await User.findOne({ email: req.user.email }).populate("posts");
   res.render("profile", { user });
